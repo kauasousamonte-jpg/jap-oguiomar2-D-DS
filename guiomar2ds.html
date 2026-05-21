@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Japão - Copa do Mundo 2026</title>
+    <style>
+        /* RESET E CONFIGURAÇÕES GERAIS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+        }
+
+        body {
+            /* Padrão de Ondas Japonesas Tradicionais (Seigaiha) em CSS sutil */
+            background-color: #f7f9fa;
+            background-image: radial-gradient(circle at 100% 150%, #e2e8f0 24%, #f1f5f9 24%, #f1f5f9 28%, #e2e8f0 28%, #e2e8f0 36%, transparent 36%),
+                              radial-gradient(circle at 0% 150%, #e2e8f0 24%, #f1f5f9 24%, #f1f5f9 28%, #e2e8f0 28%, #e2e8f0 36%, transparent 36%),
+                              radial-gradient(circle at 50% 100%, #f1f5f9 10%, #e2e8f0 10%, #e2e8f0 23%, #f1f5f9 23%, #f1f5f9 30%, #e2e8f0 30%, #e2e8f0 43%, transparent 43%),
+                              radial-gradient(circle at 100% 50%, #f1f5f9 5%, #e2e8f0 5%, #e2e8f0 18%, #f1f5f9 18%, #f1f5f9 25%, #e2e8f0 25%, #e2e8f0 38%, transparent 38%),
+                              radial-gradient(circle at 0% 50%, #f1f5f9 5%, #e2e8f0 5%, #e2e8f0 18%, #f1f5f9 18%, #f1f5f9 25%, #e2e8f0 25%, #e2e8f0 38%, transparent 38%);
+            background-size: 60px 35px;
+            color: #1a1a1a;
+            line-height: 1.8;
+        }
+
+        /* HEADER (Estilo Bandeira/Minimalista Japonês) */
+        header {
+            background-color: #ffffff;
+            color: #001845;
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 8px solid #001845;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Círculo do Sol Nascente sutil atrás do texto */
+        header::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 160px;
+            height: 160px;
+            background-color: rgba(217, 4, 41, 0.08);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #001845;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* IDENTIFICAÇÃO DA CLASSE E PAÍS */
+        .classe-identificacao {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: #d90429;
+            letter-spacing: 3px;
+            margin: 10px 0 15px 0;
+            text-transform: uppercase;
+            position: relative;
+            z-index: 2;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: #4a5568;
+            font-weight: 500;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* CONTAINER PRINCIPAL */
+        .container {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* NAVEGAÇÃO POR ABAS (Estilo Zen Moderno) */
+        .abas-nav {
+            display: flex;
+            justify-content: center;
+            background: #ffffff;
+            border-radius: 4px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            margin-bottom: -1px;
+        }
+
+        .aba-botao {
+            flex: 1;
+            padding: 18px 20px;
+            border: none;
+            background: none;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #001845;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            text-align: center;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .aba-botao:hover {
+            background-color: #fff5f5;
+            color: #d90429;
+        }
+
+        /* Aba Ativa */
+        .aba-botao.ativa {
+            background-color: #001845;
+            color: #ffffff;
+        }
+
+        /* CONTEÚDO DAS ABAS */
+        .aba-conteudo {
+            display: none;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 4px;
+            box-shadow: 0 4px 25px rgba(0,0,0,0.06);
+            border: 1px solid #e2e8f0;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .aba-conteudo.ativa {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* ESTILIZAÇÃO DO TEXTO (Toques Orientais) */
+        h2 {
+            color: #001845;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #d90429;
+            padding-bottom: 10px;
+            position: relative;
+        }
+
+        h2::after {
+            content: "";
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 30px;
+            height: 10px;
+            background-color: #d90429;
+        }
+
+        h3 {
+            color: #001845;
+            margin: 35px 0 15px 0;
+            font-size: 1.3rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        h3::before {
+            content: "■";
+            color: #d90429;
+            margin-right: 8px;
+            font-size: 1rem;
+        }
+
+        p {
+            margin-bottom: 20px;
+            color: #333333;
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+
+        ul {
+            margin-left: 0;
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        li {
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+            padding-left: 15px;
+            border-left: 3px solid #e2e8f0;
+        }
+
+        li strong {
+            color: #001845;
+        }
+
+        /* GRIDS E CARDS */
+        .jogos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .jogo-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-left: 6px solid #d90429;
+            border-radius: 4px;
+            padding: 25px;
+            text-align: left;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+
+        .data-jogo {
+            color: #718096;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .confronto {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #001845;
+            margin-bottom: 8px;
+        }
+
+        .local-jogo {
+            font-size: 0.85rem;
+            color: #4a5568;
+        }
+
+        /* RODAPÉ */
+        footer {
+            background-color: #001845;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 80px;
+            border-top: 6px solid #d90429;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        /* RESPONSIVIDADE PARA CELULARES */
+        @media (max-width: 600px) {
+            .abas-nav {
+                flex-direction: column;
+            }
+            .aba-botao {
+                border-bottom: 1px solid #e2e8f0;
+                padding: 15px;
+            }
+            .aba-botao.ativa {
+                border-bottom: none;
+                background-color: #001845;
+            }
+            header h1 { font-size: 2.2rem; }
+            .classe-identificacao { font-size: 1.6rem; }
+            .aba-conteudo { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CABEÇALHO -->
+    <header>
+        <h1>Samurais Azuis</h1>
+        <div class="classe-identificacao">Japão - 2°D DS</div>
+        <p>Cultura, História e o Caminho do Japão na Copa do Mundo 2026</p>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <div class="container">
+        
+        <!-- NAVEGAÇÃO POR ABAS -->
+        <div class="abas-nav">
+            <button class="aba-botao ativa" onclick="abrirAba(event, 'copa')">⚽ Copa 2026</button>
+            <button class="aba-botao" onclick="abrirAba(event, 'futebol-historia')">📈 O Futebol no País</button>
+            <button class="aba-botao" onclick="abrirAba(event, 'cultura')">🌸 Cultura, Tradição & História</button>
+        </div>
+
+        <!-- ABA 1: COPA 2026 -->
+        <div id="copa" class="aba-conteudo ativa">
+            <h2>Japão Rumo à Copa do Mundo 2026</h2>
+            <p>Sendo a primeira seleção do planeta a garantir sua vaga dentro de campo nas Eliminatórias, o Japão vive uma fase de extrema maturidade sob o comando do técnico <strong>Hajime Moriyasu</strong>. Após surpreender o mundo ao vencer Alemanha e Espanha no Catar, os Samurais Azuis miram alto: quebrar o teto das oitavas de final e alcançar o inédito Top 8 mundial.</p>
+            
+            <h3>Agenda na Fase de Grupos (Grupo F)</h3>
+            <div class="jogos-grid">
+                <div class="jogo-card">
+                    <div class="data-jogo">14 de Junho de 2026</div>
+                    <div class="confronto">Holanda 🆚 Japão</div>
+                    <div class="local-jogo">🏟️ Estádio de Dallas, Texas</div>
+                </div>
+                <div class="jogo-card">
+                    <div class="data-jogo">20 de Junho de 2026</div>
+                    <div class="confronto">Tunísia 🆚 Japão</div>
+                    <div class="local-jogo">🏟️ Estádio de Monterrey, México</div>
+                </div>
+                <div class="jogo-card">
+                    <div class="data-jogo">25 de Junho de 2026</div>
+                    <div class="confronto">Japão 🆚 Suécia</div>
+                    <div class="local-jogo">🏟️ Estádio de Dallas, Texas</div>
+                </div>
+            </div>
+
+            <h3>Destaques do Elenco</h3>
+            <ul>
+                <li><strong>Wataru Endo (Liverpool):</strong> O capitão, líder e o motor do meio-campo.</li>
+                <li><strong>Takefusa Kubo (Real Sociedad):</strong> A joia de velocidade e principal criador de jogadas de ataque.</li>
+                <li><strong>Takehiro Tomiyasu (Arsenal):</strong> A solidez e a polivalência defensiva na elite europeia.</li>
+            </ul>
+        </div>
+
+        <!-- ABA 2: HISTÓRIA DO FUTEBOL -->
+        <div id="futebol-historia" class="aba-conteudo">
+            <h2>Como o Futebol Conquistou o Japão</h2>
+            <p>Diferente do Brasil ou da Europa, o futebol não nasceu naturalmente na preferência dos japoneses — ele foi introduzido e planejado cirurgicamente.</p>
+            
+            <h3>As Origens (Século XIX)</h3>
+            <p>O esporte foi levado ao país em 1873 por Archibald Lucius Douglas, um oficial da marinha britânica que ensinou as regras para cadetes navais em Tóquio. Por mais de um século, o esporte permaneceu amador e restrito a universidades e equipes de empresas, enquanto o beisebol reinava absoluto.</p>
+            
+            <h3>A Revolução de 1993 e o "Plano de 100 Anos"</h3>
+            <p>A grande virada de chave aconteceu nos anos 90 com a criação da <strong>J-League</strong> (a liga profissional). O Japão atraiu astros mundiais em fim de carreira para ensinar os atalhos do campo — o brasileiro <strong>Zico</strong> tornou-se o grande padrinho do futebol local, jogando e depois comandando a seleção nacional.</p>
+            <p>Nessa época, a Federação Japonesa traçou o ambicioso <em>Plano de 100 anos</em> com metas bem definidas:</p>
+            <ul>
+                <li>Criar clubes profissionais autossustentáveis integrados às comunidades locais.</li>
+                <li>Desenvolver as categorias de base de forma massiva através das escolas.</li>
+                <li><strong>Vencer a Copa do Mundo até o ano de 2050.</strong></li>
+            </ul>
+            <p>O resultado foi imediato: em 1998 o Japão se classificou para sua primeira Copa do Mundo e, desde então, marcou presença em todas as edições.</p>
+        </div>
+
+        <!-- ABA 3: CULTURA, TRADIÇÃO E HISTÓRIA -->
+        <div id="cultura" class="aba-conteudo">
+            <h2>A Alma do Japão: Tradição e Linha do Tempo</h2>
+            <p>A mentalidade obstinada e coletiva da seleção japonesa de futebol não surge por acaso; ela é o reflexo direto de uma civilização moldada por profundas tradições e uma história rica em superações.</p>
+            
+            <h3>🏮 Tradições Milenares Reais</h3>
+            <p>As tradições do Japão moldam o comportamento de seu povo até hoje, focando na disciplina, respeito e conexão com a natureza e com o sagrado:</p>
+            <ul>
+                <li><strong>O Conceito de Wa (Harmonia):</strong> A busca pelo equilíbrio e pela paz social. No futebol, isso se traduz na força do jogo coletivo em detrimento do individualismo.</li>
+                <li><strong>A Cerimônia do Chá (Chado):</strong> Um ritual zen de preparação e serviço de chá verde em pó (matcha). Representa pureza, tranquilidade e respeito mútuo.</li>
+                <li><strong>Espiritualidade (Xintoísmo e Budismo):</strong> O Xintoísmo, religião nativa, venera os espíritos da natureza (*kami*). Festivais sazonais (*matsuri*) celebram colheitas e ancestrais com danças e templos portáteis pelas ruas.</li>
+                <li><strong>A Limpeza como Filosofia (O掃除):</strong> Desde a infância nas escolas, os japoneses aprendem a limpar seus próprios espaços. Essa tradição chocou o planeta de forma positiva quando os torcedores passaram a recolher todo o lixo das arquibancadas nas Copas do Mundo.</li>
+            </ul>
+            
+            <h3>💥 A Importância dos Animes na História Moderna</h3>
+            <p>Na segunda metade do século XX, o Japão iniciou uma das revoluções culturais mais impactantes da história moderna através dos <strong>Animes e Mangás</strong>. O que começou como entretenimento interno transformou-se no maior motor de <strong>Soft Power</strong> (influência cultural) do país, impactando o mundo em várias frentes:</p>
+            <ul>
+                <li><strong>Identidade e Reconstrução Econômica:</strong> Após a guerra, artistas lendários como Osamu Tezuka (criador de Astro Boy) ajudaram a redefinir o otimismo e a imaginação do povo japonês. A indústria cresceu e virou um bilionário pilar de exportação da economia japonesa.</li>
+                <li><strong>Embaixadores Mundiais:</strong> O governo japonês adotou oficialmente a estratégia "Cool Japan", usando produções como Dragon Ball, Naruto, Pokémon e as obras de arte do Studio Ghibli para conectar jovens de todo o planeta com os valores, culinária e idioma do país.</li>
+                <li><strong>Impacto Direto no Esporte:</strong> O fenômeno dos animes foi crucial para o futebol japonês. O clássico anime **Captain Tsubasa (Super Campeões)** foi criado justamente para popularizar as regras do esporte nos anos 80. Ele inspirou uma geração inteira de crianças japonesas a calçar chuteiras, além de influenciar craques mundiais reais como Messi, Iniesta e Mbappé. Recentemente, obras como *Blue Lock* e *Ao Ashi* continuam movendo milhões de fãs e moldando a paixão nacional pelo futebol.</li>
+            </ul>
+
+            <h3>⏳ A Linha do Tempo da Nação Japonesa</h3>
+            <p>A história do Japão é uma jornada impressionante que vai do isolamento medieval ao topo do mundo tecnológico:</p>
+            
+            <h3>1. A Era dos Samurais e o Xogunato</h3>
+            <p>Por séculos, o Japão viveu sob um sistema feudal. O poder real ficava nas mãos dos *Xoguns* (líderes militares). Esta era foi defendida pelos lendários guerreiros **Samurais**, que seguiam o **Bushido** (o caminho do guerreiro) — um código rígido de honra, lealdade e bravura. A seleção de futebol herda o apelido de *Samurais Azuis* diretamente dessa herança de luta e disciplina.</p>
+
+            <h3>2. O Período de Isolamento (Sakoku)</h3>
+            <p>Entre os séculos XVII e XIX, sob o clã Tokugawa, o Japão fechou quase completamente suas fronteiras para estrangeiros para evitar influências coloniais externas. Esse isolamento permitiu que a cultura tradicional, as artes e a identidade japonesa se refinassem de forma única por mais de 200 anos.</p>
+
+            <h3>3. A Restauração Meiji (Modernização Relâmpago)</h3>
+            <p>Em 1868, o Japão abriu suas portas para o ocidente. O poder voltou ao Imperador e o país passou por uma revolução industrial ultra veloz. Em poucas décadas, o Japão deixou de ser um país feudal para se tornar uma potência tecnológica mundial.</p>
+
+            <h3>4. O Pós-Guerra e o Milagre Econômico</h3>
+            <p>Após a devastação total sofrida na Segunda Guerra Mundial, o país demonstrou seu maior traço de resiliência. Através de um foco maciço em educação, engenharia e tecnologia de ponta, o Japão se reergueu das cinzas em tempo recorde, transformando-se em uma das maiores superpotências do planeta.</p>
+        </div>
+
+    </div>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <p>&copy; 2026 Guia Samurais Azuis - Projeto Especial Copa do Mundo 2026.</p>
+    </footer>
+
+    <!-- SCRIPT PARA FUNCIONAMENTO DAS ABAS -->
+    <script>
+        function abrirAba(evt, nomeAba) {
+            var conteudos = document.getElementsByClassName("aba-conteudo");
+            for (var i = 0; i < conteudos.length; i++) {
+                conteudos[i].classList.remove("ativa");
+            }
+
+            var botoes = document.getElementsByClassName("aba-botao");
+            for (var i = 0; i < botoes.length; i++) {
+                botoes[i].classList.remove("ativa");
+            }
+
+            document.getElementById(nomeAba).classList.add("ativa");
+            evt.currentTarget.classList.add("ativa");
+        }
+    </script>
+
+</body>
+</html>
